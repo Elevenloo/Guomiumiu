@@ -670,10 +670,224 @@ a{color:inherit;text-decoration:none}
   .phone{width:100%;height:100dvh;border-radius:0;box-shadow:none}
   .wallghost,.cred{display:none}
 }
+
+/* ================= v1.0 · 弹弹的 + 新功能 ================= */
+:root{--r:22px;--r2:18px;--spring:cubic-bezier(.34,1.56,.64,1)}
+.phone{background:linear-gradient(180deg,#FFFCF6 0%,#FAF5EC 38%,#F7EFE1 100%)}
+.post,.acard,.feebox,.hostbox,.creditbox,.setcard,.tier,.cardbox,.wallrow{
+  box-shadow:0 14px 30px -26px rgba(64,44,16,.55),0 1px 0 rgba(255,255,255,.9) inset;
+}
+.btn{transition:transform .18s var(--spring),box-shadow .2s ease,background .2s}
+.btn:active{transform:scale(.93)}
+.btn.primary{box-shadow:0 12px 22px -14px rgba(255,90,30,.8)}
+.tab,.chip,.tp,.tpl,.dcell,.pill,.iconbtn,.pact,.story,.cell,.mrow,.tier{transition:transform .18s var(--spring),background .18s,border-color .18s}
+.tab:active,.chip:active,.tp:active,.tpl:active,.dcell:active,.pill:active,.iconbtn:active,.pact:active,.story:active,.cell:active,.mrow:active{transform:scale(.92)}
+.tab.on svg{animation:bob .5s var(--spring)}
+@keyframes bob{0%{transform:translateY(0) scale(1)}38%{transform:translateY(-6px) scale(1.16)}66%{transform:translateY(1px) scale(.96)}100%{transform:translateY(0) scale(1)}}
+.tab.mid .fab{transition:transform .2s var(--spring)}
+.tab.mid:active .fab{transform:scale(.86) rotate(-8deg)}
+.post,.acard{animation:rise .48s var(--spring) both}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+.sheet{border-radius:28px 28px 0 0;transition:transform .44s var(--spring)}
+.av{transition:transform .18s var(--spring)}
+.av:active{transform:scale(.88)}
+@keyframes pop{0%{transform:scale(.86);opacity:0}60%{transform:scale(1.03)}100%{transform:scale(1);opacity:1}}
+@keyframes heart{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-6deg)}70%{transform:scale(.92)}100%{transform:scale(1)}}
+.pact.on svg{animation:heart .4s var(--spring);color:var(--brand)}
+
+/* ---------- 广场：发帖条 / 话题 ---------- */
+.composer{margin:0 16px 10px;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:7px 8px 7px 9px;box-shadow:0 10px 22px -20px rgba(60,40,10,.7)}
+.composer .av{width:30px;height:30px;font-size:12px}
+.composer .ph{flex:1;text-align:left;color:var(--muted);font-size:12.5px;padding:6px 0}
+.composer .qb{width:30px;height:30px;border-radius:11px;display:grid;place-items:center;background:var(--paper2);color:var(--sub)}
+.composer .qb svg{width:15px;height:15px}
+.composer .qb:active{transform:scale(.88)}
+.composer .qb.orange{background:var(--brand-soft);color:var(--brand-ink)}
+.topicbar{display:flex;gap:7px;overflow-x:auto;padding:0 16px 11px;scrollbar-width:none}
+.topic{flex:none;height:29px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:11.5px;color:var(--brand-ink)}
+.topic.on{background:var(--brand-soft);border-color:#FFC3A6;font-weight:700}
+.ftabs{display:flex;gap:18px;padding:2px 18px 12px;font-size:14px;font-weight:700;color:var(--muted)}
+.ftabs button{position:relative;padding-bottom:4px}
+.ftabs button.on{color:var(--ink)}
+.ftabs button.on::after{content:'';position:absolute;left:50%;bottom:0;width:18px;height:3px;border-radius:2px;background:var(--brand);transform:translateX(-50%);animation:pop .35s var(--spring)}
+
+/* ---------- 动态卡片（微博风） ---------- */
+.post{padding:14px 14px 10px;border-radius:22px;margin:0 14px 11px;background:#fff;border:1px solid var(--line2)}
+.post-hd{display:flex;align-items:center;gap:9px}
+.post-hd .av{width:36px;height:36px;font-size:13px}
+.post-hd .who{flex:1;min-width:0}
+.post-hd .who b{display:flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;line-height:1.3}
+.post-hd .who span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.post-hd .who b i{font-style:normal;font-size:9px;font-weight:600;color:var(--mint);background:var(--mint-soft);padding:1px 4px;border-radius:4px}
+.followbtn{flex:none;height:26px;padding:0 9px;border-radius:999px;border:1px solid #FFC7AE;color:var(--brand-ink);font-size:11px;font-weight:700;background:#fff}
+.followbtn:active{transform:scale(.9)}
+.post-txt{margin-top:9px;font-size:13.5px;line-height:1.65;color:var(--ink2);word-break:break-word}
+.pmedia{margin-top:10px;border-radius:16px;overflow:hidden;position:relative;background:#EEE6D6}
+.pmedia img,.pmedia video{width:100%;display:block;object-fit:cover}
+.pmedia.one img,.pmedia.one video{max-height:320px;min-height:180px}
+.pgrid{display:grid;gap:3px;grid-template-columns:1fr 1fr}
+.pgrid.n3{grid-template-columns:2fr 1fr;grid-template-rows:130px 130px}
+.pgrid.n3 img:first-child{grid-row:span 2;height:263px}
+.pgrid img{width:100%;height:130px;object-fit:cover}
+.pgrid.n2 img{height:190px}
+.badge-vid,.badge-live{position:absolute;bottom:9px;right:9px;display:inline-flex;align-items:center;gap:4px;background:rgba(18,14,10,.66);color:#fff;font-size:10.5px;padding:3px 8px;border-radius:8px;backdrop-filter:blur(4px)}
+.badge-vid svg{width:10px;height:10px}
+.badge-live{background:var(--brand);left:9px;right:auto;font-weight:700}
+.badge-live i{width:5px;height:5px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
+.liveim{animation:ken 9s ease-in-out infinite alternate}
+@keyframes ken{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-1.5%)}}
+.post-link{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 10px;border-radius:14px;background:var(--brand-soft);border:1px solid #FFDCCB}
+.post-link .pl{flex:1;min-width:0}
+.post-link b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-link span{font-size:10.5px;color:var(--brand-ink)}
+.post-link>svg{width:14px;height:14px;color:var(--brand-ink);flex:none}
+.post-act{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line2)}
+.pact{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 8px;border-radius:9px;font-size:11.5px;color:var(--sub)}
+.pact svg{width:16px;height:16px}
+.pact.more{margin-left:auto}
+.cmtprev{margin-top:2px;font-size:11.5px;line-height:1.7;color:var(--sub);background:#FBF7EE;border-radius:12px;padding:7px 10px}
+.cmtprev b{color:var(--ink2);font-weight:600}
+
+/* ---------- 个人卡片 ---------- */
+.pcover{position:relative;height:132px;margin:-8px -18px 0;overflow:hidden;border-radius:28px 28px 0 0;background:linear-gradient(135deg,#FFC08E,#FF5A1E)}
+.pcover img{width:100%;height:100%;object-fit:cover}
+.pcover .mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,4,.06) 30%,rgba(10,8,4,.52))}
+.pcover .up{position:absolute;right:12px;bottom:12px;height:28px;padding:0 11px;border-radius:9px;background:rgba(255,255,255,.92);color:var(--ink);font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.pav{position:relative;margin:-36px 0 0 14px;width:70px;height:70px;font-size:26px;border:4px solid #fff;border-radius:24px;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.pname{display:flex;align-items:center;gap:6px;margin:8px 0 0 2px;font-size:19px;font-weight:900;letter-spacing:-.02em}
+.pname i{font-style:normal;font-size:10px;font-weight:600;color:#fff;background:var(--brand);padding:1px 6px;border-radius:6px}
+.pmetaline{margin-left:2px;font-size:11px;color:var(--muted)}
+.pbio{margin:9px 2px 0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.ptags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.ptags span{font-size:11px;color:var(--brand-ink);background:var(--brand-soft);padding:3px 9px;border-radius:999px}
+.pstats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0 4px;background:#FBF6EB;border-radius:16px;padding:11px 6px}
+.pstats div{text-align:center}
+.pstats b{display:block;font-family:var(--num);font-size:17px;font-weight:800;line-height:1.2}
+.pstats span{font-size:10px;color:var(--muted)}
+.pgallery{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
+.pgallery img{width:82px;height:82px;border-radius:14px;object-fit:cover;flex:none}
+.pgallery .padd{flex:none;width:82px;height:82px;border-radius:14px;border:1.5px dashed #D9CDB8;color:var(--muted);font-size:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#FBF7EE}
+.pgallery .padd span{font-size:10px}
+.pbtns{display:flex;gap:8px;margin-top:10px}
+.pbtns .btn{height:44px}
+.pbtns .btn.ghost{flex:none;width:96px}
+.row2{display:flex;align-items:center;gap:8px;padding:6px 0 2px}
+
+/* ---------- 发帖：多形态 ---------- */
+.modes{display:flex;gap:6px;margin:10px 0 4px}
+.modes .chip{height:32px}
+.upzone{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.thumb{position:relative;width:70px;height:70px;border-radius:12px;overflow:hidden;flex:none;border:1px solid var(--line)}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover}
+.thumb .x{position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center}
+.thumb .lb{position:absolute;left:0;bottom:0;right:0;font-size:9px;text-align:center;color:#fff;background:rgba(0,0,0,.5);padding:2px}
+.upbtn{width:70px;height:70px;border-radius:12px;border:1.5px dashed #D9CDB8;background:#FBF7EE;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;flex:none}
+.upbtn svg{width:18px;height:18px}
+.videobox{margin-top:8px;position:relative;border-radius:14px;overflow:hidden;background:#000}
+.videobox video{width:100%;max-height:220px;display:block}
+.livebox{position:relative;margin-top:8px;border-radius:14px;overflow:hidden}
+.livebox img{width:100%;max-height:260px;object-fit:cover;display:block}
+
+/* ---------- 组队成功庆祝 ---------- */
+.celebrate{position:absolute;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:34px 26px;color:#fff;text-align:center;overflow:hidden;background:radial-gradient(circle at 50% 26%,#3B2214 0%,#1A1109 62%,#120C07 100%)}
+.celebrate .fw{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none}
+.celebrate .spark{position:absolute;left:0;top:0;width:7px;height:7px;margin:-3.5px;border-radius:50%;background:var(--sc,#FFD36E);box-shadow:0 0 12px 2px var(--sc,#FFD36E);animation:burst 1.7s ease-out infinite;animation-delay:var(--dl,0s)}
+@keyframes burst{0%{opacity:0;transform:rotate(var(--a)) translateX(0) scale(.3)}18%{opacity:1}75%{opacity:.85}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) scale(.15)}}
+.hifive{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;font-size:52px;margin-bottom:6px;filter:drop-shadow(0 10px 18px rgba(255,120,60,.35))}
+.hands-l{animation:hil .95s var(--spring) both}
+.hands-r{animation:hir .95s var(--spring) both}
+@keyframes hil{0%{transform:translateX(-46px) rotate(-32deg) scale(.7);opacity:0}62%{transform:translateX(4px) rotate(6deg) scale(1.05)}100%{transform:none;opacity:1}}
+@keyframes hir{0%{transform:translateX(46px) rotate(32deg) scale(.7);opacity:0}62%{transform:translateX(-4px) rotate(-6deg) scale(1.05)}100%{transform:none;opacity:1}}
+.hit{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-size:26px;opacity:0;animation:hit .7s .45s var(--spring) both}
+@keyframes hit{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}45%{opacity:1;transform:translate(-50%,-50%) scale(1.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(2)}}
+.ck{font-size:11px;letter-spacing:.3em;color:#FFB98F;text-transform:uppercase;margin-bottom:6px}
+.celebrate h1{font-size:21px;font-weight:900;line-height:1.4;letter-spacing:-.01em;margin-bottom:8px}
+.csub{font-size:12px;color:rgba(255,255,255,.72);line-height:1.7;margin-bottom:14px}
+.cavs{display:flex;justify-content:center;align-items:center;gap:4px;margin-bottom:18px}
+.cavs .av{width:34px;height:34px;font-size:12px;border:2px solid #241509;overflow:hidden}
+.celebrate .btn{width:100%;max-width:300px}
+.celebrate .btn.ghost{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;margin-top:9px}
+.conf{position:absolute;top:-16px;left:var(--x,50%);width:8px;height:12px;border-radius:2px;background:var(--cc,#FFD36E);opacity:.9;animation:fall 3.4s linear infinite;animation-delay:var(--dl,0s)}
+@keyframes fall{0%{transform:translateY(-20px) rotate(0)}100%{transform:translateY(760px) rotate(540deg)}}
+.winbanner{margin:12px 16px 0;display:flex;align-items:center;gap:10px;background:linear-gradient(120deg,#0C9B72,#18BE8D);color:#fff;border-radius:16px;padding:11px 13px;font-size:12px;box-shadow:0 14px 26px -18px rgba(12,155,114,.65);animation:pop .5s var(--spring)}
+.winbanner b{font-weight:800}
+.winbanner button{margin-left:auto;background:rgba(255,255,255,.18);color:#fff;height:28px;padding:0 10px;border-radius:9px;font-size:11px;font-weight:700;flex:none}
+
+/* ---------- 群聊打卡 ---------- */
+.tt .cnm{display:flex;align-items:center;gap:6px;min-width:0}
+.cichip{display:inline-flex;align-items:center;gap:3px;height:21px;padding:0 7px;border-radius:999px;background:var(--mint-soft);color:#06795A;font-size:10.5px;font-weight:800;flex:none}
+.cichip svg{width:11px;height:11px}
+.ciprog{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:8px 0 2px}
+.ciprog .tx{flex:1}
+.ciprog b{font-size:12px}
+.ciprog span{display:block;font-size:10.5px;color:var(--muted)}
+.cibar{height:6px;border-radius:99px;background:#EFE8DA;overflow:hidden;margin-top:6px}
+.cibar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0C9B72,#46C89A);transition:width .5s var(--spring)}
+.cirow{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.cirow .st{margin-left:auto;font-size:11px;font-weight:700;color:var(--mint)}
+.cirow .st.no{color:var(--muted);font-weight:500}
+.cirow .own{font-size:9px;font-weight:700;color:#fff;background:var(--brand);padding:1px 5px;border-radius:5px;margin-left:4px}
+.plusgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:6px 0 4px}
+.pl{background:#FBF6EA;border:1px solid var(--line2);border-radius:15px;padding:13px 4px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--ink2);font-weight:600}
+.pl svg{width:23px;height:23px;color:var(--ink2)}
+.pl:active{transform:scale(.93)}
+.pl.hot{background:var(--brand-soft);border-color:#FFD2BE}
+.pl.hot svg{color:var(--brand-ink)}
+
+/* ---------- 我的局管理 ---------- */
+.mineRow{display:flex;align-items:center;gap:7px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.mineRow .mi{flex:1;min-width:0;display:flex;align-items:center;gap:9px;text-align:left}
+.mineRow .mi img{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:none}
+.mineRow .mi b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mineRow .mi span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.mib{height:29px;padding:0 9px;border-radius:8px;background:var(--paper2);font-size:11px;font-weight:600;color:var(--sub);flex:none}
+.mib.del{background:#FCEBE4;color:#B4451E}
+.mib:active{transform:scale(.9)}
+.row2 .mib{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px}
+.mib svg{width:14px;height:14px;flex:none}
+.minehd{display:flex;align-items:center;gap:6px;margin:10px 2px 2px;font-size:11px;font-weight:700;color:var(--muted)}
+.minehd em{font-style:normal;font-weight:400}
+
+/* ---------- 头像 / 个人卡片补丁 ---------- */
+.av img{width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:0 14px 14px;box-shadow:0 18px 34px -26px rgba(70,45,10,.55);position:relative}
+.editav{position:absolute;right:-2px;bottom:-2px;width:24px;height:24px;border-radius:50%;background:#fff;color:var(--ink);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 10px rgba(0,0,0,.14);border:1px solid var(--line)}
+.editav svg{width:12px;height:12px}
+.pav{display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;overflow:visible;background:var(--c,#8E5A72)}
+.pav>img{border-radius:20px}
+.pname i{font-style:normal}
+.st{font-size:11px;font-weight:700;letter-spacing:.14em;color:var(--muted);text-transform:uppercase;padding:0 2px 8px;display:block}
+
+/* ---------- 个人资料弹层 ---------- */
+.ppage{background:#FBF7EE;padding:0 0 18px}
+.ppage .pcover{margin:0;border-radius:0;height:150px}
+.ppage .pcover .up{display:none}
+.ppage .pav{width:76px;height:76px;margin-top:-38px}
+.ppage .wrap{padding:0 18px}
+.pgrid-btns{display:flex;gap:8px;margin-top:12px}
+.pgrid-btns .btn{flex:1;height:44px}
+
+/* ---------- 微博式发帖器 ---------- */
+.dynbar{display:flex;align-items:center;gap:8px;padding:10px 2px 4px}
+.dynbar .who{font-size:12px;font-weight:700}
+.dynbar .cnt{margin-left:auto;font-family:var(--num);font-size:11px;color:var(--muted)}
+.dyninput{border:0;background:transparent;font-size:15px;line-height:1.6;min-height:96px;width:100%;padding:10px 2px;color:var(--ink);font-family:inherit}
+.dyninput:focus{outline:none}
+.dyninput::placeholder{color:#B6AA98}
+.topics{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.topics .chip{height:30px;font-size:11px}
+
+/* ---------- 左右滑动切页 ---------- */
+@keyframes slL{from{opacity:.55;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes slR{from{opacity:.55;transform:translateX(-28px)}to{opacity:1;transform:none}}
+.view.sl-l{animation:slL .36s var(--spring)}
+.view.sl-r{animation:slR .36s var(--spring)}
+.swipehint{position:absolute;left:50%;bottom:86px;transform:translateX(-50%) translateY(8px);background:rgba(23,24,28,.82);color:#fff;font-size:11px;padding:7px 12px;border-radius:999px;opacity:0;pointer-events:none;transition:.28s var(--spring);z-index:60}
+.swipehint.on{opacity:1;transform:translateX(-50%)}
 </style>
 </head>
 <body>
-<div class="cred"><b>Hi Go</b>线下组局 · 交互原型 v0.9</div>
+<div class="cred"><b>Hi Go</b>线下组局 · 交互原型 v1.1</div>
 <div class="wallghost" aria-hidden="true">HI GO</div>
 <div class="stage">
   <div class="phone" id="phone">
@@ -721,7 +935,13 @@ const ICONS = {
   link:'<path d="M10 13.6a3.6 3.6 0 0 0 5.1 0l2.6-2.6a3.6 3.6 0 0 0-5.1-5.1l-1.3 1.3"/><path d="M14 10.4a3.6 3.6 0 0 0-5.1 0l-2.6 2.6a3.6 3.6 0 0 0 5.1 5.1l1.3-1.3"/>',
   down:'<path d="M12 4v11"/><path d="m7 10.6 5 5 5-5"/><path d="M4.6 19.4h14.8"/>',
   flag:'<path d="M5.4 20.6V4.4"/><path d="M5.4 4.4h11.2l-1.8 4 1.8 4H5.4"/>',
-  phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1.5 1.5 0 0 1 2.1 0l2.1 2.1a2 2 0 0 1 .4 2.3 20 20 0 0 1-9-9 2 2 0 0 1 .4-2.3l2.2-2.2a1.5 1.5 0 0 1 2.1 0Z"/>'
+  phone:'<path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1.5 1.5 0 0 1 2.1 0l2.1 2.1a2 2 0 0 1 .4 2.3 20 20 0 0 1-9-9 2 2 0 0 1 .4-2.3l2.2-2.2a1.5 1.5 0 0 1 2.1 0Z"/>',
+  play:'<path d="M8 5.4v13.2l11-6.6-11-6.6Z"/>',
+  loop:'<path d="M4 9.4A6 6 0 0 1 16 7"/><path d="m16 3.6v3.6h-3.6"/><path d="M20 14.6A6 6 0 0 1 8 17"/><path d="m8 20.4v-3.6h3.6"/>',
+  mic:'<rect x="9.2" y="3.4" width="5.6" height="10" rx="2.8"/><path d="M5.8 11.4a6.2 6.2 0 0 0 12.4 0"/><path d="M12 17.6v3"/>',
+  video:'<rect x="3" y="6" width="12.2" height="12" rx="3"/><path d="m15.2 11 5.2-2.9v8l-5.2-2.9Z"/>',
+  camera:'<path d="M4.4 8.6h3l1.6-2.6h6l1.6 2.6h3v9.8H4.4Z"/><circle cx="12" cy="13" r="3.1"/>',
+  medal:'<circle cx="12" cy="14.4" r="4.4"/><path d="m8.6 4 2 5.4M15.4 4l-2 5.4"/><path d="m10.4 14.4 1.2 1.2 2.2-2.4"/>'
 };
 function ic(n,cls){ return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>'; }
 
@@ -754,10 +974,13 @@ const T0 = Date.now();
 const S = {
   loc:{city:'香港',district:'油尖旺',cur:'HK$',group:'港澳台'},
   time:'now', ftype:'全部', sort:'soon',
-  feedTab:'city',
+  feedTab:'square',
   step:1,
   draft:{type:'',title:'',quick:'h1',customAt:'',place:'',people:6,pay:'AA',amount:'',deposit:true,approve:'auto',note:''},
-  joined:{}, likes:{}, comments:{},
+  dyn:{type:'text',text:'',imgs:[],vid:'',live:'',topic:''},
+  editing:null, prof:null, follows:{}, topic:'',
+  me:{name:'阿岚',av:'岚',c:'#8E5A72',bg:'assets/cover-nightrun.jpg',bio:'白天上班，晚上组局。桌游、夜跑、探店都行，不鸽人。',tags:['桌游','夜跑','探店'],photos:['assets/cover-cafe.jpg','assets/story-nightrun.jpg'],avatarImg:''},
+  joined:{}, likes:{}, comments:{}, reposts:{},
   agree:false,
   chatId:null,
   seen:{},
@@ -765,7 +988,7 @@ const S = {
   regionGroup:'港澳台', regionCity:'香港',
   vipCycle:'month',
   set:{msg:true,start:true,nearby:true,weekly:false,dm:true,showArea:true,precise:false,vis:'all'},
-  arrived:{}
+  arrived:{}, checkin:{}, celebrated:{}
 };
 
 /* ========== 局的数据 ========== */
@@ -906,27 +1129,89 @@ const ACTIVITIES = [
    cap:8,joined:3,pay:'free',amt:0,dep:0,
    host:{n:'阿德',av:'德',c:'#4E6E8E',cnt:10,rate:96,credit:88},
    mem:[['圆','小圆','#8E5A72'],['宝','阿宝','#8A5A44']],
-   desc:'九溪到龙井村，约 3 小时，路上有溪水。带水和防晒，穿运动鞋。'}
+   desc:'九溪到龙井村，约 3 小时，路上有溪水。带水和防晒，穿运动鞋。'},
+
+  {id:'h1',city:'香港',district:'油尖旺',type:'桌游',title:'明晚阿瓦隆，缺 3 个会演的',
+   img:'assets/cover-boardgame.jpg',place:'旺角 · 弥敦道 棋乐桌游（二楼）',dist:0.9,inMin:1320,buckets:['tonight','tomorrow'],
+   cap:8,joined:5,pay:'AA',amt:70,dep:20,mine:true,
+   host:{n:'阿岚',av:'岚',c:'#8E5A72',cnt:12,rate:96,credit:88},
+   mem:[['K','Kiki','#8E5A72'],['满','小满','#5C6650'],['周','老周','#4E6E8E'],['林','小林','#5C6650']],
+   desc:'8 人局，阿瓦隆 + 狼人杀各来两把。我讲规则，新手别怕，8 点准时开。'},
+  {id:'h2',city:'香港',district:'油尖旺',type:'密室',title:'周日下午《雾港》密室，拼 3 人',
+   img:'assets/cover-escape.jpg',place:'旺角 · 弥敦道 迷失密室',dist:1.1,inMin:5340,buckets:['weekend'],
+   cap:6,joined:3,pay:'fixed',amt:160,dep:30,mine:true,
+   host:{n:'阿岚',av:'岚',c:'#8E5A72',cnt:12,rate:96,credit:88},
+   mem:[['M','Mia','#7A6A4F'],['K','Kiki','#8E5A72']],
+   desc:'微恐，机关多，胆小的也能玩。拼满 6 人就开，人均比单买便宜 40。'}
 ];
 ACTIVITIES.forEach(function(a){ a.at = T0 + a.inMin*60000; a.cur = curCity(a.city).cur; });
 
 /* ========== 动态 / Story ========== */
+/* ========== 人物小卡片 ========== */
+const PEOPLE = {
+  '阿泽':{av:'泽',c:'#B4633A',city:'香港',district:'油尖旺',since:'加入 128 天',
+    bio:'每周三局，狼人杀和密室都玩。讲规则不骂人，新手随便来。',
+    tags:['桌游','密室','旺角'],host:12,join:34,rate:96,credit:88,
+    photos:['assets/cover-boardgame.jpg','assets/cover-script.jpg','assets/story-boardgame.jpg']},
+  'Kiki':{av:'K',c:'#8E5A72',city:'香港',district:'尖沙咀',since:'加入 96 天',
+    bio:'密室重度患者，恐怖本敢冲。负责尖叫，也负责找线索。',
+    tags:['密室','剧本','尖叫担当'],host:6,join:41,rate:94,credit:86,
+    photos:['assets/cover-escape.jpg','assets/story-escape.jpg']},
+  '小林':{av:'林',c:'#5C6650',city:'香港',district:'荃湾',since:'加入 210 天',
+    bio:'周末行山，4 小时起。带路、带水、带创可贴，不催人。',
+    tags:['徒步','行山','新界'],host:9,join:52,rate:98,credit:92,
+    photos:['assets/cover-hike.jpg','assets/story-hike.jpg']},
+  'Mia':{av:'M',c:'#7A6A4F',city:'香港',district:'深水埗',since:'加入 74 天',
+    bio:'咖啡探店 100 家，手冲党。拍照不拍脸，只拍杯子和光。',
+    tags:['探店','咖啡','深水埗'],host:4,join:28,rate:95,credit:85,
+    photos:['assets/cover-cafe.jpg','assets/story-cafe.jpg']},
+  '老周':{av:'周',c:'#4E6E8E',city:'香港',district:'湾仔',since:'加入 156 天',
+    bio:'羽毛球十年，双打缺人随时喊我。水平一般，胜率更一般。',
+    tags:['球类','羽毛球','湾仔'],host:7,join:38,rate:93,credit:84,
+    photos:['assets/cover-badminton.jpg','assets/story-badminton.jpg']},
+  '阿Ken':{av:'K',c:'#4E6E8E',city:'香港',district:'油尖旺',since:'加入 63 天',
+    bio:'维港夜跑常驻，配速 6 分半。跑完一起去吃宵夜。',
+    tags:['夜跑','维港','配速 630'],host:3,join:22,rate:97,credit:87,
+    photos:['assets/cover-nightrun.jpg','assets/story-nightrun.jpg']},
+  '小满':{av:'满',c:'#5C6650',city:'香港',district:'油尖旺',since:'加入 12 天',
+    bio:'刚搬来香港，想认识一起玩桌游的人。新手，但很准时。',
+    tags:['桌游','新手','油尖旺'],host:1,join:5,rate:100,credit:80,
+    photos:['assets/cover-boardgame.jpg']}
+};
+
 const POSTS = [
-  {id:'p1',name:'阿泽',av:'泽',c:'#B4633A',city:'香港',time:'12 分钟前',follow:true,
+  {id:'p1',name:'阿泽',av:'泽',c:'#B4633A',city:'香港',time:'12 分钟前',follow:true,type:'img',
+   topic:'今晚开黑',
    text:'今晚的狼人杀还缺 2 个，开场前 10 分钟到就行，新手我讲规则，别怕。',
-   img:'assets/cover-boardgame.jpg',tag:'今晚 20:00 · 缺 2 人',aid:'a1',likes:12,cmts:4},
-  {id:'p2',name:'Kiki',av:'K',c:'#8E5A72',city:'香港',time:'1 小时前',follow:false,
-   text:'《山海》密室，凑齐就开，缺 2 个胆子大的。',
-   img:'assets/cover-escape.jpg',tag:'尖沙咀 · 还差 2 人',aid:'a2',likes:8,cmts:2},
-  {id:'p3',name:'小林',av:'林',c:'#5C6650',city:'香港',time:'3 小时前',follow:true,
-   text:'周六早上 8 点城门水塘，走 4 小时，带 1.5L 水就够。',
-   img:'assets/cover-hike.jpg',tag:'周六 08:00 · 缺 3 人',aid:'a6',likes:21,cmts:6},
-  {id:'p4',name:'Mia',av:'M',c:'#7A6A4F',city:'香港',time:'昨天',follow:false,
-   text:'深水埗新开的豆子咖啡，手冲很稳，周末去二刷。',
-   img:'assets/cover-cafe.jpg',tag:'探店 · 人均 HK$120',aid:'a5',likes:15,cmts:3},
-  {id:'p5',name:'老周',av:'周',c:'#4E6E8E',city:'香港',time:'昨天',follow:false,
-   text:'天后羽毛球，缺 1 个就开，水平随意。',
-   img:'assets/cover-badminton.jpg',tag:'今晚 19:00 · 缺 1 人',aid:'a7',likes:6,cmts:1}
+   imgs:['assets/cover-boardgame.jpg'],img:'assets/cover-boardgame.jpg',tag:'今晚 20:00 · 缺 2 人',aid:'a1',likes:12,cmts:4,reposts:3},
+  {id:'p2',name:'Kiki',av:'K',c:'#8E5A72',city:'香港',time:'1 小时前',follow:false,type:'img',
+   topic:'密室搭子',
+   text:'《山海》密室，凑齐就开，缺 2 个胆子大的。恐怖本，敢冲的来。',
+   imgs:['assets/cover-escape.jpg','assets/story-escape.jpg'],img:'assets/cover-escape.jpg',tag:'尖沙咀 · 还差 2 人',aid:'a2',likes:8,cmts:2,reposts:1},
+  {id:'p3',name:'小林',av:'林',c:'#5C6650',city:'香港',time:'3 小时前',follow:true,type:'img',
+   topic:'周末行山',
+   text:'周六早上 8 点城门水塘，走 4 小时，带 1.5L 水就够。风景最好的一段我留了照片。',
+   imgs:['assets/cover-hike.jpg'],img:'assets/cover-hike.jpg',tag:'周六 08:00 · 缺 3 人',aid:'a6',likes:21,cmts:6,reposts:5},
+  {id:'p4',name:'Mia',av:'M',c:'#7A6A4F',city:'香港',time:'昨天',follow:false,type:'live',
+   topic:'探店',
+   text:'深水埗新开的豆子咖啡，手冲很稳，周末去二刷。这杯的油脂现场看更香。',
+   imgs:['assets/story-cafe.jpg'],img:'assets/story-cafe.jpg',tag:'探店 · 人均 HK$120',aid:'a5',likes:15,cmts:3,reposts:2},
+  {id:'p5',name:'老周',av:'周',c:'#4E6E8E',city:'香港',time:'昨天',follow:false,type:'text',
+   topic:'羽毛球',
+   text:'天后羽毛球，缺 1 个就开，水平随意。我带了两个拍，没拍也能来。',
+   imgs:[],img:'',tag:'今晚 19:00 · 缺 1 人',aid:'a7',likes:6,cmts:1,reposts:0},
+  {id:'p6',name:'小满',av:'满',c:'#5C6650',city:'香港',time:'2 小时前',follow:true,type:'text',
+   topic:'新手求带',
+   text:'刚搬来香港，想找人一起玩桌游。新手，会认真听规则，不划水也不鸽。有人愿意带一下吗？',
+   imgs:[],img:'',tag:'',aid:'',likes:9,cmts:5,reposts:1},
+  {id:'p7',name:'阿Ken',av:'K',c:'#4E6E8E',city:'香港',time:'3 小时前',follow:false,type:'video',
+   topic:'夜跑',
+   text:'维港夜跑实拍，配速 6 分半。风很大，但跑完那一段真的很爽。',
+   imgs:[],img:'assets/story-nightrun.jpg',vid:'',tag:'今晚 8 点 · 免费',aid:'a3',likes:33,cmts:7,reposts:4},
+  {id:'p8',name:'Mia',av:'M',c:'#7A6A4F',city:'香港',time:'5 小时前',follow:false,type:'img',
+   topic:'咖啡地图',
+   text:'把最近喝到的 4 家手冲拼了一张图，深水埗这家排第一。',
+   imgs:['assets/cover-cafe.jpg','assets/story-cafe.jpg','assets/story-hike.jpg'],img:'assets/cover-cafe.jpg',tag:'',aid:'',likes:24,cmts:8,reposts:6}
 ];
 const CMTS0 = {
   p1:[['K','Kiki','#8E5A72','我上次去过，老板人很好，就是不便宜'],
@@ -1089,12 +1374,31 @@ function acard(a){
 }
 
 /* ========== 动态页 ========== */
+function face(name,av){
+  if((name==='阿岚'||name==='你')&&S.me.avatarImg) return `<img src="${S.me.avatarImg}" alt="">`;
+  return av;
+}
+function postMediaHtml(p){
+  if(p.type==='video'){
+    if(p.vid) return `<div class="pmedia"><video src="${p.vid}" controls playsinline preload="metadata"></video><span class="badge-vid">${ic('play')}视频</span></div>`;
+    return `<div class="pmedia one"><img src="${p.img}" alt=""><span class="badge-vid">${ic('play')}视频 · 00:12</span></div>`;
+  }
+  if(p.type==='live'){
+    return `<div class="pmedia one"><img class="liveim" src="${p.img}" alt=""><span class="badge-live"><i></i>实况</span></div>`;
+  }
+  const imgs=p.imgs||(p.img?[p.img]:[]);
+  if(!imgs.length) return '';
+  if(imgs.length===1) return `<div class="pmedia one"><img src="${imgs[0]}" alt=""></div>`;
+  return `<div class="pmedia"><div class="pgrid ${imgs.length>=3?'n3':'n2'}">${imgs.slice(0,3).map(s=>`<img src="${s}" alt="">`).join('')}</div></div>`;
+}
 function vFeed(){
-  const loc=S.loc;
-  let list=POSTS;
+  const loc=S.loc, follows=S.follows;
+  let list=POSTS.slice();
   if(S.feedTab==='city') list=POSTS.filter(p=>p.city===loc.city);
-  if(S.feedTab==='follow') list=POSTS.filter(p=>p.follow);
+  if(S.feedTab==='follow') list=POSTS.filter(p=>p.follow||follows[p.name]);
   if(S.feedTab==='hot') list=POSTS.slice().sort((a,b)=>b.likes-a.likes);
+  if(S.topic) list=list.filter(p=>p.topic===S.topic);
+  const topics=['今晚开黑','密室搭子','周末行山','探店','夜跑','新手求带'];
   const rail=STORIES.map((s,i)=>{
     const seen=!!S.seen[s.name];
     return `<button class="story ${seen?'seen':''}" data-act="story" data-i="${i}">
@@ -1104,53 +1408,65 @@ function vFeed(){
   }).join('');
   const posts=list.map(p=>{
     const liked=!!S.likes[p.id];
-    const cn=(S.comments[p.id]||[]).length;
+    const cn=(S.comments[p.id]||[]).length + (S.comments[p.id]?0:(p.cmts||0));
     const la=p.aid?ACTIVITIES.find(x=>x.id===p.aid):null;
-    const ptag=la?fmtWhen(la.at)+' · '+(leftOf(la)>0?'缺 '+leftOf(la)+' 人':'已满员'):p.tag;
+    const isF=p.follow||follows[p.name];
+    const cm=(S.comments[p.id]||CMTS0[p.id]||[]).slice(-2);
+    const me=p.name===S.me.name;
     return `<article class="post">
       <div class="post-hd">
-        <span class="av" style="--c:${p.c}">${p.av}</span>
-        <div class="who"><b>${p.name}</b><span>${p.city} · ${p.time}</span></div>
-        <button class="iconbtn" data-act="report" data-kind="post" data-id="${p.id}">${ic('more')}</button>
+        <span class="av" style="--c:${p.c}" data-act="profile" data-name="${p.name}">${face(p.name,p.av)}</span>
+        <div class="who"><b data-act="profile" data-name="${p.name}">${p.name}${me?'<i>我</i>':''}</b>
+          <span>${p.city} · ${p.time}</span></div>
+        ${isF||me?'':`<button class="followbtn" data-act="follow" data-name="${p.name}">+ 关注</button>`}
+        <button class="iconbtn" data-act="postmore" data-id="${p.id}">${ic('more')}</button>
       </div>
-      <p class="post-txt">${p.text}</p>
-      <div class="post-img" data-act="open" data-id="${p.aid}">
-        <img src="${p.img}" alt="">
-        <span class="ptag">${ic('clock')}${ptag}</span>
-        <span class="pgo">${ic('ticket')}去看看</span>
-      </div>
+      <p class="post-txt">${p.text}${p.topic?` <span style="color:var(--brand-ink);font-weight:600">#${p.topic}#</span>`:''}</p>
+      ${postMediaHtml(p)}
+      ${la?`<div class="post-link" data-act="open" data-id="${la.id}">${ic('ticket')}<div class="pl"><b>${la.title}</b><span>${fmtWhen(la.at)} · ${leftOf(la)>0?'缺 '+leftOf(la)+' 人':'已满员'} · ${la.dist}km</span></div>${ic('chev')}</div>`:''}
       <div class="post-act">
         <button class="pact ${liked?'on':''}" id="like-${p.id}" data-act="like" data-id="${p.id}">${ic('heart')}<span>${p.likes+(liked?1:0)}</span></button>
         <button class="pact" data-act="comment" data-id="${p.id}">${ic('comment')}<span>${cn}</span></button>
-        <button class="pact" data-act="share">${ic('send')}<span>分享</span></button>
-        <button class="pact more" data-act="report" data-kind="post" data-id="${p.id}">${ic('flag')}<span>举报</span></button>
+        <button class="pact" data-act="repost" data-id="${p.id}">${ic('loop')}<span>${(p.reposts||0)+(S.reposts[p.id]?1:0)}</span></button>
+        <button class="pact more" data-act="postmore" data-id="${p.id}">${ic('more')}</button>
       </div>
+      ${cm.length?`<div class="cmtprev">${cm.map(c=>`<div><b>${c[1]}：</b>${c[3]}</div>`).join('')}</div>`:''}
+      ${la?`<div style="font-size:10px;color:var(--muted);margin-top:8px">${ic('users')} ${la.joined}/${la.cap} 人已上车</div>`:''}
     </article>`;
   }).join('');
+  const tabCount={square:POSTS.length,city:POSTS.filter(p=>p.city===loc.city).length,follow:POSTS.filter(p=>p.follow||follows[p.name]).length,hot:POSTS.length};
   return `
   <header class="topbar">
     <div class="wordmark">Hi<span>Go</span></div>
     <div class="topright">
       <button class="pill" data-act="region">${ic('pin')}<span>${loc.city} · ${loc.district}</span>${ic('chev','ch')}</button>
-      <button class="av s" style="--c:#8E5A72;width:30px;height:30px" data-act="nav" data-to="me">岚</button>
+      <button class="av s" style="--c:${S.me.c};width:30px;height:30px" data-act="profile" data-name="${S.me.name}">${face(S.me.name,S.me.av)}</button>
     </div>
   </header>
   <section class="rail">
     <div class="railrow">
-      <button class="story add" data-act="compose">
+      <button class="story add" data-act="composeStory">
         <div class="ring"><div class="ringin"><span>${ic('plus')}</span></div></div>
         <p>你的动态</p>
       </button>
       ${rail}
     </div>
   </section>
-  <div class="ftabs">
-    <button class="${S.feedTab==='city'?'on':''}" data-act="feedtab" data-v="city">同城</button>
-    <button class="${S.feedTab==='follow'?'on':''}" data-act="feedtab" data-v="follow">关注</button>
-    <button class="${S.feedTab==='hot'?'on':''}" data-act="feedtab" data-v="hot">热门</button>
+  <button class="composer" data-act="compose">
+    <span class="av" style="--c:${S.me.c}">${face(S.me.name,S.me.av)}</span>
+    <span class="ph">此刻想干嘛？发到广场问问看…</span>
+    <span class="qb" data-act="compose" data-v="img">${ic('image')}</span>
+    <span class="qb" data-act="compose" data-v="video">${ic('video')}</span>
+    <span class="qb orange" data-act="compose" data-v="live">${ic('spark')}</span>
+  </button>
+  <div class="topicbar">
+    ${topics.map(t=>`<button class="topic ${S.topic===t?'on':''}" data-act="topic" data-v="${t}">#${t}#</button>`).join('')}
   </div>
-  ${posts || `<div class="empty"><div class="eico">${ic('spark')}</div><b>这一栏还空着</b><p>换个标签看看，或者发一条动态，让附近的人认识你。</p><button class="btn primary sm" data-act="compose">发一条动态</button></div>`}
-  <div style="height:10px"></div>`;
+  <div class="ftabs">
+    ${[['square','广场'],['city','同城'],['follow','关注'],['hot','热门']].map(t=>`<button class="${S.feedTab===t[0]?'on':''}" data-act="feedtab" data-v="${t[0]}">${t[1]}</button>`).join('')}
+  </div>
+  ${posts || `<div class="empty"><div class="eico">${ic('spark')}</div><b>${S.topic?'这个话题还没人发':'这一栏还空着'}</b><p>${S.topic?'换个话题看看，或者你来当第一个。':'换个标签看看，或者发一条动态，让附近的人认识你。'}</p><button class="btn primary sm" data-act="compose">发一条动态</button></div>`}
+  <div style="text-align:center;font-size:10.5px;color:var(--muted);padding:6px 0 14px">—— 已经到底了 ——</div>`;
 }
 
 /* ========== 活动页 ========== */
@@ -1247,21 +1563,27 @@ function vDetail(id){
       <button class="cbtn" data-act="back">${ic('back')}</button>
       <div class="rg">
         <button class="cbtn" data-act="share">${ic('share')}</button>
-        <button class="cbtn" data-act="report" data-kind="act" data-id="${a.id}">${ic('more')}</button>
+        <button class="cbtn" data-act="${a.mine?'actMore':'report'}" data-kind="act" data-id="${a.id}">${ic('more')}</button>
       </div>
     </div>
     <span class="dstat" style="background:${isJ?'#0C9B72':full?'#3B3E44':'#FF5A1E'}">${isJ?'已成局 · 去群聊':full?'已满员':'招募中 · 还缺 '+lf+' 人'}</span>
   </div>
   <div class="dsheet">
+    ${full&&isJ?`<div class="winbanner" data-act="celebrate" data-id="${a.id}">
+      <span style="font-size:22px;line-height:1">🎉</span>
+      <div style="flex:1;min-width:0"><b style="display:block;font-size:13px">组队成功，群已自动建好</b><span style="display:block;font-size:10.5px;opacity:.85">${a.joined}/${a.cap} 人齐了 · 点这里看击掌和烟花</span></div>
+      ${ic('chev')}
+    </div>`:''}
     <h1 class="dtitle">${a.title}</h1>
     <div class="dmeta">
       <span class="imeta">${ic('clock')}${fmtWhen(a.at)}</span>
       <span class="imeta hot">${ic('bolt')}${cd(a.at)}</span>
       <span class="imeta">${ic('users')}${a.joined}/${a.cap} 人</span>
+      ${a.mine?'<span class="imeta" style="color:#06795A;background:#E4F6EE;border-color:#CDEBDD">我发起的</span>':''}
     </div>
     <div class="irows">
       <div class="irow">${ic('pin')}<div class="tx"><b>${a.place}</b><span>距你 ${a.dist} km · ${a.city} ${a.district}</span></div></div>
-      <div class="irow">${ic('users')}<div class="tx"><b>${a.joined} / ${a.cap} 人${lf>0?'，还缺 '+lf+' 人':'，已满员'}</b><span>发起人已订好位置，按时到就行</span></div></div>
+      <div class="irow">${ic('users')}<div class="tx"><b>${a.joined} / ${a.cap} 人${lf>0?'，还缺 '+lf+' 人':'，已满员'}</b><span>${full?'人齐了，群聊已自动创建，进群看集合信息':'发起人已订好位置，按时到就行'}</span></div></div>
     </div>
     <div class="feebox">
       <div class="feetop">
@@ -1277,16 +1599,21 @@ function vDetail(id){
     </div>
     <div class="shead" style="padding:14px 0 0"><h2>已经上车的人</h2><em>${a.joined} / ${a.cap}</em><span class="r">${lf>0?'还缺 '+lf+' 人':'满员'}</span></div>
     <div class="mem">
-      <span class="av" style="--c:${a.host.c}">${a.host.av}</span>
-      ${a.mem.map(m=>`<span class="av" style="--c:${m[2]}">${m[0]}</span>`).join('')}
+      <span class="av" style="--c:${a.host.c}" data-act="profile" data-name="${a.host.n}">${face(a.host.n,a.host.av)}</span>
+      ${a.mem.map(m=>`<span class="av" style="--c:${m[2]}" data-act="profile" data-name="${m[1]}">${m[0]}</span>`).join('')}
       ${slots}
       <span class="memtxt"><b>${lf}</b> 个位置空着</span>
     </div>
     <div class="hostbox">
-      <span class="av" style="--c:${a.host.c}">${a.host.av}</span>
+      <span class="av" style="--c:${a.host.c}" data-act="profile" data-name="${a.host.n}">${face(a.host.n,a.host.av)}</span>
       <div class="wh"><b>${a.host.n} <i>已实名</i></b><span>发过 ${a.host.cnt} 局 · 准时率 ${a.host.rate}% · 信用 ${a.host.credit}</span></div>
-      <button class="cta" data-act="toast" data-msg="私信入口在消息页，原型先演示这一层">${ic('chat')}私信</button>
+      <button class="cta" data-act="profile" data-name="${a.host.n}">${ic('user')}主页</button>
     </div>
+    ${a.mine?`<div class="row2">
+      <button class="mib" data-act="editAct" data-id="${a.id}">${ic('gear')}编辑这个局</button>
+      <button class="mib del" data-act="delAct" data-id="${a.id}">${ic('x')}删除</button>
+      <span style="font-size:9.5px;color:var(--muted);margin-left:auto">仅发起人可见</span>
+    </div>`:''}
     <div class="shead" style="padding:12px 0 2px"><h2>局说明</h2></div>
     <div class="dtx">${a.desc}</div>
     <div class="safety">${ic('shield')}<div><b>第一次见陌生人？</b>建议约在公共场所，把时间地点发给朋友。<br><button data-act="toast" data-msg="已准备拨号：999（演示）">紧急求助</button> · <button data-act="toast" data-msg="《线下活动安全公约》演示版">安全公约</button></div></div>
@@ -1299,7 +1626,8 @@ function dockDetail(id){
   const isJ=!!S.joined[id], lf=leftOf(a);
   return `<div class="ctadock">
     <div class="pi"><b>${a.pay==='free'?'免费':a.cur+a.amt}</b><span>${a.dep>0?'押金 '+a.cur+a.dep+' · 到场退':'不设押金'}</span></div>
-    <button class="btn primary" data-act="${isJ?'chat':'join'}" data-id="${id}">${isJ?'已成局 · 去群聊':lf>0?'我要上车':'已满员 · 排候补'}</button>
+    ${isJ&&lf<=0?`<button class="mib" style="flex:none;height:46px;padding:0 12px" data-act="celebrate" data-id="${id}">🎉 看烟花</button>`:''}
+    <button class="btn primary" data-act="${isJ?'chat':a.mine?'toast':'join'}" ${a.mine&&!isJ?'data-msg="已把局推给 3 位同区在线用户（演示）"':''} data-id="${id}">${isJ?'已成局 · 去群聊':a.mine?'邀请附近的人':lf>0?'我要上车':'已满员 · 排候补'}</button>
   </div>`;
 }
 
@@ -1422,7 +1750,7 @@ function vPost(){
   return `
   <header class="topbar" style="padding-bottom:4px">
     <button class="iconbtn" data-act="postBack">${ic('back')}</button>
-    <div style="font-size:15px;font-weight:900;letter-spacing:-.01em">发个局</div>
+    <div style="font-size:15px;font-weight:900;letter-spacing:-.01em">${S.editing?'编辑这个局':'发个局'}</div>
     <button class="iconbtn" data-act="toast" data-msg="草稿会自动保存（演示）">${ic('more')}</button>
   </header>
   <div class="psteps">
@@ -1439,7 +1767,7 @@ function dockPost(){
   if(S.step===2){
     return `<div class="pdock"><button class="btn ghost" data-act="pback">上一步</button><button class="btn primary" data-act="pnext">下一步 · 怎么算</button></div>`;
   }
-  return `<div class="pdock"><button class="btn ghost" data-act="pback">上一步</button><button class="btn primary" data-act="publish">发布这个局</button></div>`;
+  return `<div class="pdock"><button class="btn ghost" data-act="pback">上一步</button><button class="btn primary" data-act="publish">${S.editing?'保存修改':'发布这个局'}</button></div>`;
 }
 function vSuccess(){
   const a=S.last;
@@ -1512,32 +1840,56 @@ function vInbox(){
 }
 
 /* ========== 聊天页 ========== */
+function ciList(id){
+  if(S.checkin[id]) return S.checkin[id];
+  const c=CHATS.find(x=>x.id===id);
+  const a=c&&c.aid?ACTIVITIES.find(x=>x.id===c.aid):null;
+  let base=[];
+  if(a){ base=[a.host.n].concat(a.mem.slice(0,2).map(m=>m[0])); }
+  S.checkin[id]=base;
+  return base;
+}
 function vChat(id){
   const c=CHATS.find(x=>x.id===id);
   if(!c) return `<div class="empty" style="margin-top:40px"><div class="eico">${ic('chat')}</div><b>会话不存在</b><p>回消息列表看看。</p><button class="btn primary sm" data-act="nav" data-to="inbox">回消息</button></div>`;
   const a=c.aid?ACTIVITIES.find(x=>x.id===c.aid):null;
   const msgs=MSGS[id]||[];
-  const arrived=!!S.arrived[id];
+  const ci=a?ciList(id):[];
+  const total=a?rosterOf(a).length:a.cap;
+  const checked=ci.indexOf(S.me.name)>=0;
+  const arrived=!!S.arrived[id]||checked;
   const body=msgs.map(function(m){
     if(m.sys) return `<div class="sysmsg">${m.sys}</div>`;
-    if(m.me) return `<div class="msg me"><span class="av" style="--c:#8E5A72">岚</span><div class="bd"><div class="nm">你</div><div class="bubble">${m.me}</div></div></div>`;
+    if(m.me) return `<div class="msg me"><span class="av" style="--c:${S.me.c}">${face(S.me.name,S.me.av)}</span><div class="bd"><div class="nm">你</div><div class="bubble">${m.me}</div></div></div>`;
     return `<div class="msg"><span class="av" style="--c:${m.c}">${m.av}</span><div class="bd"><div class="nm">${m.n}</div><div class="bubble">${m.t}</div></div></div>`;
   }).join('');
+  const pct=a?Math.round(Math.min(1,ci.length/total)*100):0;
   return `
   <div class="chathead">
     <div class="cnav">
       <button class="iconbtn" data-act="back">${ic('back')}</button>
-      <div class="tt"><b>${c.name}</b><span>${c.type==='group'?c.members+' 人 · ':''}${a?cd(a.at)+'开场':''}</span></div>
+      <div class="tt">
+        <div class="cnm"><b>${c.name}</b>${a?`<span class="cichip" data-act="checkinList" data-id="${id}">${ic('check')}${ci.length}/${total}</span>`:''}</div>
+        <span>${c.type==='group'?c.members+' 人 · ':''}${a?cd(a.at)+'开场':''}</span>
+      </div>
       <button class="iconbtn" data-act="report" data-kind="chat">${ic('more')}</button>
     </div>
     ${a?`<div class="pinned">
       <div class="pt"><b>${ic('clock')}${fmtWhen(a.at)} · ${a.place.split(' · ')[0]}</b><span>${a.place} · 距你 ${a.dist}km</span></div>
-      <button class="arrive ${arrived?'done':''}" data-act="arrive" data-id="${id}">${ic('check')}${arrived?'已到场':'我已到'}</button>
+      <button class="arrive ${checked?'done':''}" data-act="doCheckin" data-id="${id}">${ic('check')}${checked?'已打卡':'打卡'}</button>
+    </div>
+    <div class="ciprog">
+      <div style="flex:1;min-width:0">
+        <b style="font-size:12.5px">线下打卡 ${ci.length}/${total}</b>
+        <span>到场点一下打卡，群主按这个数点人</span>
+        <div class="cibar"><i style="width:${pct}%"></i></div>
+      </div>
+      <button class="arrive ${checked?'done':''}" data-act="checkinList" data-id="${id}">看名单</button>
     </div>`:''}
   </div>
   <div class="msgs">
     ${body}
-    ${a?`<div class="sysmsg" style="margin-top:18px">群里 ${c.members} 人 · 押金 ${a.cur}${a.dep>0?a.dep:0}<br>${a.dep>0?'到场核销后原路退回':'本局不设押金'}</div>`:''}
+    ${a?`<div class="sysmsg" style="margin-top:18px">群里 ${c.members} 人 · 押金 ${a.cur}${a.dep>0?a.dep:0} · 已打卡 ${ci.length}/${total}<br>${a.dep>0?'到场核销后原路退回':'本局不设押金'}</div>`:''}
     <div style="height:8px"></div>
   </div>`;
 }
@@ -1545,7 +1897,7 @@ function dockChat(id){
   const c=CHATS.find(x=>x.id===id);
   if(!c) return '';
   return `<div class="chatdock">
-    <button class="pin" data-act="toast" data-msg="图片、位置、语音等入口演示">${ic('plus')}</button>
+    <button class="pin" data-act="chatplus" data-id="${id}">${ic('plus')}</button>
     <input id="chatIn" placeholder="${c.type==='group'?'在群里说点什么…':'发私信…'}" autocomplete="off">
     <button class="send" data-act="send" data-id="${id}">${ic('send')}</button>
   </div>`;
@@ -1559,15 +1911,32 @@ function vMe(){
     <h1 style="font-size:20px;font-weight:900;letter-spacing:-.02em">我的</h1>
     <button class="iconbtn" data-act="nav" data-to="settings">${ic('gear')}</button>
   </header>
-  <div class="prof">
-    <span class="av" style="--c:#8E5A72">岚</span>
-    <div><h1>阿岚</h1><p>${S.loc.city} · ${S.loc.district} · 加入 128 天</p></div>
-    <button class="edit" data-act="toast" data-msg="编辑资料演示">${ic('gear')}</button>
+  <div class="pcover" style="background-image:url('${S.me.bg}');border-radius:20px;margin:0 16px 0;height:118px;background-size:cover;background-position:center">
+    <button class="up" data-act="pickbg" style="top:10px;bottom:auto">${ic('image')}换封面</button>
   </div>
-  <div class="stats">
-    <div class="stat"><b>12</b><span>发过的局</span></div>
-    <div class="stat"><b>34</b><span>参加过的局</span></div>
-    <div class="stat"><b>96%</b><span>准时率</span></div>
+  <div class="pcard" style="margin:-34px 16px 10px;position:relative">
+    <div class="pav av" style="--c:${S.me.c};pointer-events:auto" data-act="pickavatar">${face(S.me.name,S.me.av)}<span class="editav">${ic('camera')}</span></div>
+    <div class="pname">${S.me.name}<i class="tag" style="font-style:normal;font-size:9.5px;background:#E4F6EE;color:#06795A;padding:2px 6px;border-radius:6px">已实名</i></div>
+    <p class="pbio">${S.me.bio}</p>
+    <div class="ptags">${(S.me.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')}<button class="tag" style="border-style:dashed;color:var(--muted)" data-act="editprofile">+ 标签</button></div>
+    <div class="pstats">
+      <div><b>12</b><span>发过的局</span></div>
+      <div><b>34</b><span>参加过的局</span></div>
+      <div><b>96%</b><span>准时率</span></div>
+      <div><b>88</b><span>信用分</span></div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">
+      <b style="font-size:11px;color:var(--muted);letter-spacing:.02em">我的照片 · 别人点名片能看</b>
+      <button class="tag" style="border-style:dashed" data-act="pickphoto">+ 添加</button>
+    </div>
+    <div class="pgallery">
+      ${(S.me.photos||[]).map((p,i)=>`<img src="${p}" alt="" data-act="pickphoto">`).join('')}
+      <button class="padd" data-act="pickphoto">${ic('plus')}<span>加照片</span></button>
+    </div>
+    <div class="pbtns">
+      <button class="btn primary sm" data-act="editprofile">${ic('gear')}编辑资料</button>
+      <button class="btn ghost sm" data-act="shareprofile">${ic('share')}分享名片</button>
+    </div>
   </div>
   <div class="creditbox">
     <div class="ring">
@@ -1814,17 +2183,25 @@ function openWallet(){
   `);
 }
 function openMine(){
-  const mine=ACTIVITIES.filter(a=>S.joined[a.id]);
-  const hosted=[];
+  const hosted=ACTIVITIES.filter(a=>a.mine);
+  const joined=ACTIVITIES.filter(a=>S.joined[a.id]&&!a.mine);
   openSheet(`
     <div class="stitle">我的局</div>
-    <div class="ssub">${mine.length? '已上车 '+mine.length+' 个局' : '还没有报名的局，去看看现在有什么'}</div>
-    ${mine.map(a=>`<button class="irowx" data-act="open" data-id="${a.id}" style="padding-left:0;padding-right:0">
-      <div class="sqav"><div class="big"><img src="${a.img}" alt=""></div></div>
-      <div class="itx"><div class="top"><b>${a.title}</b></div><p>${fmtWhen(a.at)} · ${a.place.split(' · ')[0]} · ${cd(a.at)}</p></div>
-    </button>`).join('')}
-    ${mine.length?'':'<button class="btn primary block" data-act="nav" data-to="act" style="margin-top:10px">去看看有什么局</button>'}
-    <div style="height:8px"></div>
+    <div class="ssub">发起的局能改能删；报名的局在这里看进度。</div>
+    <div class="minehd">我发起的 <em>${hosted.length} 个</em></div>
+    ${hosted.map(a=>`<div class="mineRow">
+      <button class="mi" data-act="open" data-id="${a.id}"><img src="${a.img}" alt="">
+        <div style="min-width:0"><b>${a.title}</b><span>${fmtWhen(a.at)} · ${a.joined}/${a.cap} 人 · ${leftOf(a)>0?'还缺 '+leftOf(a)+' 人':'已满员'}</span></div></button>
+      <button class="mib" data-act="editAct" data-id="${a.id}">编辑</button>
+      <button class="mib del" data-act="delAct" data-id="${a.id}">删除</button>
+    </div>`).join('')||'<div class="ssub" style="margin:2px 0 0">还没发过局，去发一个？</div>'}
+    <div class="minehd" style="margin-top:14px">我报名的 <em>${joined.length} 个</em></div>
+    ${joined.map(a=>`<div class="mineRow">
+      <button class="mi" data-act="open" data-id="${a.id}"><img src="${a.img}" alt="">
+        <div style="min-width:0"><b>${a.title}</b><span>${fmtWhen(a.at)} · ${a.place.split(' · ')[0]} · ${cd(a.at)}</span></div></button>
+      <button class="mib" data-act="chat" data-id="${(CHATS.find(c=>c.aid===a.id)||{}).id||''}">群聊</button>
+    </div>`).join('')||'<div class="ssub" style="margin:2px 0 0">还没有报名的局</div>'}
+    <div style="height:10px"></div>
   `);
 }
 function openSafety(){
@@ -1851,13 +2228,67 @@ function openVis(){
   `);
 }
 
-/* ========== 动态发布 / Story ========== */
+/* ========== 发动态（微博式广场） ========== */
 const CMP_IMGS=['assets/story-cafe.jpg','assets/story-boardgame.jpg','assets/story-hike.jpg','assets/story-nightrun.jpg'];
-function openCompose(){
+const DYN_TOPICS=['今晚开黑','密室搭子','周末行山','探店','夜跑','新手求带'];
+function pickFiles(accept,multiple,cb){
+  let inp=document.getElementById('_fp');
+  if(!inp){ inp=document.createElement('input'); inp.type='file'; inp.id='_fp'; inp.style.display='none'; document.body.appendChild(inp); }
+  inp.value=''; inp.accept=accept; inp.multiple=!!multiple;
+  inp.onchange=function(){
+    const fs=Array.prototype.slice.call(inp.files||[]);
+    if(!fs.length) return;
+    cb(fs.map(function(f){ return URL.createObjectURL(f); }));
+  };
+  inp.click();
+}
+function syncDynText(){ const t=document.getElementById('dynTxt'); if(t) S.dyn.text=t.value.slice(0,300); }
+function dynZone(){
+  const d=S.dyn;
+  if(d.type==='img'){
+    return `<div class="upzone">
+      ${d.imgs.map((s,i)=>`<div class="thumb"><img src="${s}" alt=""><button class="x" data-act="delthumb" data-v="${i}">×</button></div>`).join('')}
+      ${d.imgs.length<9?`<button class="upbtn" data-act="pickfile">${ic('image')}<span>加图片</span></button>`:''}
+    </div>`;
+  }
+  if(d.type==='video'){
+    if(d.vid) return `<div class="videobox"><video src="${d.vid}" controls playsinline></video><button class="x" style="position:absolute;right:8px;top:8px" data-act="delthumb" data-v="v">×</button></div>`;
+    return `<div class="upzone"><button class="upbtn" data-act="pickfile">${ic('video')}<span>选视频</span></button></div>`;
+  }
+  if(d.type==='live'){
+    if(d.live) return `<div class="livebox"><img src="${d.live}" alt=""><span class="badge-live"><i></i>实况</span><button class="x" style="position:absolute;right:8px;top:8px" data-act="delthumb" data-v="l">×</button></div>`;
+    return `<div class="upzone"><button class="upbtn" data-act="pickfile">${ic('camera')}<span>实况照片</span></button></div>`;
+  }
+  return '';
+}
+function openCompose(type){
+  if(type) S.dyn.type=type;
+  syncDynText();
+  const d=S.dyn;
+  openSheet(`
+    <div class="stitle">发到广场</div>
+    <div class="ssub">公开动态，同区的人先看到。可以配图、视频或实况。</div>
+    <div class="dynbar">
+      <span class="av" style="--c:${S.me.c}">${face(S.me.name,S.me.av)}</span>
+      <div class="who">${S.me.name}<span style="display:block;font-size:10px;color:var(--muted);font-weight:400">${S.loc.city} · ${S.loc.district} · 公开</span></div>
+      <span class="cnt">${d.text.length}/300</span>
+    </div>
+    <div class="modes">
+      ${[['text','纯文字'],['img','图片'],['live','实况'],['video','视频']].map(m=>`<button class="chip ${d.type===m[0]?'on':''}" data-act="dynType" data-v="${m[0]}">${m[1]}</button>`).join('')}
+    </div>
+    <textarea class="dyninput" id="dynTxt" maxlength="300" placeholder="现在想干嘛？发出来，附近的人能看到…">${esc(d.text)}</textarea>
+    ${dynZone()}
+    <div class="flabel" style="margin-top:14px">带个话题<em>可选</em></div>
+    <div class="topics">${DYN_TOPICS.map(t=>`<button class="chip ${d.topic===t?'on':''}" data-act="dynTopic" data-v="${t}">#${t}#</button>`).join('')}</div>
+    <div class="safety" style="margin-top:10px">${ic('shield')}<div>公开可见：别发门牌住址、别留手机号。被举报的内容会被折叠。</div></div>
+    <button class="btn primary block" data-act="pubDyn" style="margin-top:6px">发布</button>
+  `);
+}
+function openStoryCompose(){
   S.cmpImg=CMP_IMGS[0];
   openSheet(`
-    <div class="stitle">发条动态</div>
-    <div class="ssub">24 小时后自动消失，同城的人先看到。</div>
+    <div class="stitle">发条限时动态</div>
+    <div class="ssub">竖版 Story，24 小时后自动消失，同城的人先看到。</div>
     <textarea class="textarea" id="cmpTxt" maxlength="60" placeholder="现在想干嘛？例：今晚想打桌游，有人吗"></textarea>
     <div class="flabel" style="margin-top:12px">选张背景</div>
     <div class="tplrow" id="cmpImgs" style="gap:8px">
@@ -1865,6 +2296,220 @@ function openCompose(){
     </div>
     <div style="height:16px"></div>
     <button class="btn primary block" data-act="pubStory">发布动态</button>
+  `);
+}
+
+/* ========== 个人名片 ========== */
+function personOf(name){
+  if(name===S.me.name||name==='你'||name==='我'){
+    return {self:true,name:S.me.name,av:S.me.av,c:S.me.c,city:S.loc.city,district:S.loc.district,
+      since:'加入 128 天',bio:S.me.bio,tags:S.me.tags,host:12,join:34,rate:96,credit:88,photos:S.me.photos,
+      bg:S.me.bg};
+  }
+  const p=PEOPLE[name];
+  if(p) return Object.assign({bg:'assets/cover-nightrun.jpg'},p,{name:name});
+  return {name:name,av:name.slice(0,1),c:'#8B7B63',city:S.loc.city,district:S.loc.district,since:'刚加入',
+    bio:'还没填简介，先看看 TA 的局。',tags:[],host:0,join:0,rate:100,credit:80,photos:[],bg:'assets/cover-cafe.jpg'};
+}
+function openProfile(name){
+  const p=personOf(name), self=!!p.self, follow=!!S.follows[p.name];
+  openSheet(`
+  <div class="ppage">
+    <div class="pcover" style="background-image:url('${self?S.me.bg:p.bg}');background-size:cover;background-position:center;margin:0;border-radius:24px 24px 0 0">
+      <div class="mask"></div>
+      ${self?`<button class="up" data-act="pickbg" style="display:inline-flex">${ic('image')}换封面</button>`:''}
+    </div>
+    <div class="wrap">
+      <div class="pav av" style="--c:${p.c}" ${self?'data-act="pickavatar"':''}>${self?face(S.me.name,S.me.av):p.av}${self?`<span class="editav">${ic('camera')}</span>`:''}</div>
+      <div class="pname">${p.name}<i>${self?'我':(p.host>=8?'活跃发起人':'同城玩家')}</i></div>
+      <p class="pmetaline">${p.city} · ${p.district} · ${p.since}</p>
+      <p class="pbio">${p.bio}</p>
+      <div class="ptags">${(p.tags||[]).map(t=>`<span class="tag">${t}</span>`).join('')||'<span class="tag">还没选标签</span>'}</div>
+      <div class="pstats">
+        <div><b>${p.host}</b><span>发过的局</span></div>
+        <div><b>${p.join}</b><span>参加过的局</span></div>
+        <div><b>${p.rate}%</b><span>准时率</span></div>
+        <div><b>${p.credit}</b><span>信用分</span></div>
+      </div>
+      <div class="pgallery">
+        ${(p.photos||[]).map(s=>`<img src="${s}" alt="">`).join('')}
+        ${self?`<button class="padd" data-act="pickphoto">${ic('plus')}<span>加照片</span></button>`:''}
+      </div>
+      <div class="pgrid-btns">
+        ${self?`<button class="btn primary" data-act="editprofile">编辑资料</button><button class="btn ghost" data-act="shareprofile">分享名片</button>`
+        :`<button class="btn primary" data-act="dmPerson" data-name="${p.name}">${ic('chat')}私信</button><button class="btn ghost" data-act="${follow?'unfollow':'follow'}" data-name="${p.name}">${follow?'已关注':'+ 关注'}</button>`}
+      </div>
+      ${self?`<button class="btn ghost block" style="margin-top:8px;background:#FBF7EE" data-act="nav" data-to="me">回到我的主页</button>`
+      :`<button class="btn ghost block" style="margin-top:8px;color:#B4451E;border-color:#F3D8CC;background:#FDF1EC" data-act="report" data-kind="user" data-id="${p.name}">举报 / 拉黑</button>`}
+    </div>
+  </div>`);
+}
+function refreshMeSheets(){
+  render(true);
+  const sh=document.querySelector('.sheet');
+  if(!sh) return;
+  if(sh.querySelector('.ppage')) openProfile(S.me.name);
+  else if(sh.innerText.indexOf('编辑我的名片')>=0) openEditProfile();
+}
+function openEditProfile(){
+  openSheet(`
+    <div class="stitle">编辑我的名片</div>
+    <div class="ssub">别人点你头像时，看到的就是这些。</div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="flabel">昵称</div>
+      <input class="input" id="epName" maxlength="12" value="${esc(S.me.name)}">
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="flabel">一句话简介<em>别人第一眼看到的</em></div>
+      <textarea class="textarea" id="epBio" maxlength="60">${esc(S.me.bio)}</textarea>
+    </div>
+    <div class="field" style="margin-bottom:10px">
+      <div class="flabel">标签<em>逗号分隔，最多 4 个</em></div>
+      <input class="input" id="epTags" value="${esc((S.me.tags||[]).join(','))}" placeholder="桌游,夜跑,探店">
+    </div>
+    <div class="row2">
+      <button class="mib" data-act="pickbg">${ic('image')}换封面</button>
+      <button class="mib" data-act="pickavatar">${ic('camera')}换头像</button>
+    </div>
+    <button class="btn primary block" data-act="saveprofile" style="margin-top:12px">保存</button>
+  `);
+}
+function openDM(name){
+  let c=CHATS.find(x=>x.type==='dm'&&x.name===name);
+  if(!c){
+    const p=PEOPLE[name]||{};
+    c={id:'d_'+Date.now(),type:'dm',name:name,av:p.av||name.slice(0,1),c:p.c||'#8B7B63',unread:0,time:'刚刚',last:'你们已经是好友了'};
+    CHATS.unshift(c); MSGS[c.id]=[];
+  }
+  closeSheet(true);
+  go('#/chat/'+c.id);
+  if(location.hash==='#/chat/'+c.id) render(false);
+}
+
+/* ========== 组队成功庆祝 ========== */
+function sparks(n){
+  let s='',colors=['#FFD36E','#FF7A3C','#7CE3C0','#FFFFFF','#FFB0D0'];
+  for(let i=0;i<n;i++){
+    const a=Math.round(Math.random()*360), d=80+Math.round(Math.random()*130), dl=(Math.random()*1.3).toFixed(2);
+    s+=`<i class="spark" style="--a:${a}deg;--d:${d}px;--dl:${dl}s;--sc:${colors[i%5]}"></i>`;
+  }
+  return s;
+}
+function showCelebrate(id){
+  const a=ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  S.celebrated[id]=true;
+  closeSheet(true);
+  const l=document.getElementById('layer');
+  l.innerHTML=`<div class="celebrate" style="pointer-events:auto">
+    <div class="fw">${sparks(34)}</div>
+    <div class="fw" style="left:20%;top:26%">${sparks(12)}</div>
+    <div class="fw" style="left:80%;top:22%">${sparks(12)}</div>
+    <div class="conf" style="--x:6%;--dl:.2s;--cc:#FF7A3C"></div>
+    <div class="conf" style="--x:24%;--dl:.9s;--cc:#FFD36E"></div>
+    <div class="conf" style="--x:44%;--dl:.4s;--cc:#7CE3C0"></div>
+    <div class="conf" style="--x:66%;--dl:1.2s;--cc:#FFB0D0"></div>
+    <div class="conf" style="--x:88%;--dl:.1s;--cc:#FFFFFF"></div>
+    <div class="ck">Hi Go · 组队成功</div>
+    <div class="hifive"><span class="hands-l">🖐️</span><span class="hit">✦</span><span class="hands-r">🖐️</span></div>
+    <h1>${a.title}</h1>
+    <div class="cavs">
+      ${a.mem.slice(0,4).map(m=>`<span class="av" style="--c:${m[2]}">${m[0]}</span>`).join('')}
+      <span class="av" style="--c:${S.me.c}">${face(S.me.name,S.me.av)}</span>
+    </div>
+    <p class="csub">${a.cap}/${a.cap} 人齐了 · 群聊已自动建好<br>${fmtWhen(a.at)} · ${a.place}</p>
+    <button class="btn primary block" style="width:100%" data-act="celebrateChat" data-id="${id}">进群报到</button>
+    <button class="btn ghost block" style="width:100%;margin-top:8px;color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)" data-act="celebrateClose">先看看</button>
+  </div>`;
+  l.classList.add('on');
+}
+function closeCelebrate(){
+  const l=document.getElementById('layer');
+  l.classList.remove('on');
+  setTimeout(function(){ if(!l.classList.contains('on')) l.innerHTML=''; },260);
+}
+
+/* ========== 群聊打卡 ========== */
+function rosterOf(a){
+  const arr=[a.host.n].concat(a.mem.map(m=>m[0]));
+  if(S.joined[a.id]&&arr.indexOf(S.me.name)<0) arr.push(S.me.name);
+  return arr;
+}
+function openCheckinList(id){
+  const c=CHATS.find(x=>x.id===id), a=c&&c.aid?ACTIVITIES.find(x=>x.id===c.aid):null;
+  if(!a) return;
+  const ci=ciList(id), roster=rosterOf(a), total=roster.length;
+  const done=ci.slice(), not=roster.filter(n=>ci.indexOf(n)<0);
+  const pct=Math.round(Math.min(1,ci.length/total)*100);
+  openSheet(`
+    <div class="stitle">打卡名单</div>
+    <div class="ssub">到场的人点一下打卡，群主按这个数点人。${ci.length}/${total}</div>
+    <div class="ciprog" style="margin:0 0 10px">
+      <div style="flex:1"><b style="font-size:12.5px">已到 ${ci.length} 人</b><span>还差 ${Math.max(0,total-ci.length)} 人</span><div class="cibar"><i style="width:${pct}%"></i></div></div>
+    </div>
+    ${done.map(n=>`<div class="cirow"><span class="av" style="--c:${(PEOPLE[n]||{}).c||'#8B7B63'}">${(PEOPLE[n]||{}).av||n.slice(0,1)}</span><div style="flex:1"><b style="font-size:12.5px">${n}</b><span style="display:block;font-size:10px;color:var(--muted)">已打卡</span></div><span class="cichip">${ic('check')}到</span></div>`).join('')}
+    ${not.map(n=>`<div class="cirow"><span class="av" style="--c:#BEB3A0">${n.slice(0,1)}</span><div style="flex:1"><b style="font-size:12.5px">${n}</b><span style="display:block;font-size:10px;color:var(--muted)">还没打卡</span></div><button class="mib" data-act="doCheckin" data-id="${id}" data-name="${n}">代打卡</button></div>`).join('')}
+    <div class="safety" style="margin-top:12px">${ic('shield')}<div>打卡只是给群主点人用的，不记录精确定位。</div></div>
+  `);
+}
+function openChatPlus(id){
+  const c=CHATS.find(x=>x.id===id); if(!c) return;
+  const a=c.aid?ACTIVITIES.find(x=>x.id===c.aid):null;
+  const ci=a?ciList(id):[];
+  const total=a?rosterOf(a).length:0;
+  openSheet(`
+    <div class="stitle">功能</div>
+    <div class="ssub">${a?'这是活动群，打卡和集合信息都在这一栏':'私聊里也能发图片、位置和语音'}</div>
+    <div class="plusgrid">
+      ${a?`<button class="pl hot" data-act="doCheckin" data-id="${id}">${ic('check')}<span>打卡 ${ci.length}/${total}</span></button>`:''}
+      <button class="pl" data-act="toast" data-msg="发图片：原型演示">${ic('image')}<span>图片</span></button>
+      <button class="pl" data-act="toast" data-msg="共享位置：原型演示">${ic('pin')}<span>位置</span></button>
+      <button class="pl" data-act="toast" data-msg="按住说话：原型演示">${ic('mic')}<span>语音</span></button>
+      <button class="pl" data-act="toast" data-msg="接龙：原型演示">${ic('loop')}<span>接龙</span></button>
+      <button class="pl" data-act="toast" data-msg="投票：原型演示">${ic('medal')}<span>投票</span></button>
+    </div>
+    ${a?`<div class="ciprog" style="margin-top:10px"><div style="flex:1"><b style="font-size:12.5px">已打卡 ${ci.length}/${total}</b><span>点右边看谁到了、谁没到</span><div class="cibar"><i style="width:${Math.round(ci.length/total*100)}%"></i></div></div><button class="arrive" data-act="checkinList" data-id="${id}">名单</button></div>`:''}
+  `);
+}
+
+/* ========== 我的局：编辑 / 删除 ========== */
+function startEdit(id){
+  const a=ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  S.editing=id; S.step=1;
+  S.draft={type:a.type,title:a.title,quick:'h1',customAt:'',place:a.place,people:a.cap,pay:a.pay,
+    amount:a.amt?String(a.amt):'',deposit:a.dep>0,approve:'auto',note:a.desc||''};
+  closeSheet(true);
+  go('#/post');
+  if(location.hash==='#/post') render(false);
+}
+function openActMore(id){
+  const a=ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  openSheet(`
+    <div class="stitle">管理这个局</div>
+    <div class="ssub">${a.title}</div>
+    <div class="rrow" data-act="editAct" data-id="${id}"><span class="rd" style="border:0;background:#F5EEE0">${ic('gear')}</span>编辑局信息</div>
+    <div class="rrow" data-act="share"><span class="rd" style="border:0;background:#F5EEE0">${ic('send')}</span>分享这个局</div>
+    <div class="rrow" data-act="toast" data-msg="已置顶 2 小时（演示）"><span class="rd" style="border:0;background:#F5EEE0">${ic('bolt')}</span>置顶 / 推广</div>
+    <div class="rrow" data-act="delAct" data-id="${id}"><span class="rd" style="border:0;background:#FCEBE4;color:#B4451E">${ic('x')}</span><span style="color:#B4451E">删除这个局</span></div>
+  `);
+}
+function openDelAct(id){
+  const a=ACTIVITIES.find(x=>x.id===id); if(!a) return;
+  openSheet(`
+    <div class="stitle">删除这个局？</div>
+    <div class="ssub">「${a.title}」已有 ${a.joined} 人上车，删除后群聊会保留，但局不再展示。</div>
+    <button class="btn primary block" style="background:#B4451E" data-act="delActYes" data-id="${id}">确认删除</button>
+    <button class="btn ghost block" style="margin-top:8px" data-act="closeSheet">再想想</button>
+  `);
+}
+function openPostMore(id){
+  const p=POSTS.find(x=>x.id===id); if(!p) return;
+  openSheet(`
+    <div class="stitle">这条动态</div>
+    <div class="rrow" data-act="repost" data-id="${id}"><span class="rd" style="border:0;background:#F5EEE0">${ic('loop')}</span>转发到我的动态</div>
+    <div class="rrow" data-act="share"><span class="rd" style="border:0;background:#F5EEE0">${ic('send')}</span>分享给朋友</div>
+    <div class="rrow" data-act="toast" data-msg="链接已复制（演示）"><span class="rd" style="border:0;background:#F5EEE0">${ic('link')}</span>复制链接</div>
+    <div class="rrow" data-act="report" data-kind="post" data-id="${id}"><span class="rd" style="border:0;background:#F5EEE0">${ic('flag')}</span>举报</div>
+    <div class="rrow" data-act="toast" data-msg="已减少这类内容（演示）"><span class="rd" style="border:0;background:#F5EEE0">${ic('x')}</span>不感兴趣</div>
   `);
 }
 function openStory(i){
@@ -1951,6 +2596,13 @@ function render(keep){
     default: html=vFeed(); dock=tabbar('feed');
   }
   el.innerHTML=html;
+  if(pendingSlide){
+    el.classList.remove('sl-l','sl-r');
+    void el.offsetWidth;
+    el.classList.add(pendingSlide>0?'sl-l':'sl-r');
+    pendingSlide=0;
+    setTimeout(function(){ el.classList.remove('sl-l','sl-r'); },460);
+  }
   document.getElementById('dock').innerHTML=dock;
   el.scrollTop = keep? y : 0;
   const l=document.getElementById('layer');
@@ -1969,6 +2621,20 @@ function publish(){
   if(!d.title.trim()){ S.step=1; render(false); return toast('写一句话，别让人猜'); }
   if(!d.place.trim()){ S.step=2; render(false); return toast('填个地点，别人才知道去哪'); }
   if(d.pay!=='free'&&!(parseInt(d.amount)||0)){ S.step=3; render(false); return toast('还没定价，填个人均'); }
+  if(S.editing){
+    const a=ACTIVITIES.find(x=>x.id===S.editing);
+    if(a){
+      a.type=d.type; a.img=TYPEIMG[d.type]||a.img; a.title=d.title.trim(); a.place=d.place.trim();
+      a.cap=draftPeople(); a.pay=d.pay; a.amt=parseInt(d.amount)||0; a.dep=d.deposit?30:0; a.cur=S.loc.cur;
+      a.desc=d.note.trim()||a.desc;
+      if(a.joined>a.cap) a.joined=a.cap;
+    }
+    S.editing=null; S.step=1;
+    S.draft={type:'',title:'',quick:'h1',customAt:'',place:'',people:6,pay:'AA',amount:'',deposit:true,approve:'auto',note:''};
+    if(a){ go('#/g/'+a.id); if(location.hash==='#/g/'+a.id) render(false); }
+    else { go('#/act'); render(false); }
+    return toast('已保存修改');
+  }
   const at=draftAt();
   const mins=Math.round((at-Date.now())/60000);
   let buckets = mins<=120?['now','2h','tonight'] : mins<=600?['now','tonight'] : mins<=1440?['tonight','tomorrow'] : mins<=2880?['tomorrow'] : ['weekend'];
@@ -2003,7 +2669,13 @@ document.addEventListener('click', function(e){
       break;
     }
     case 'back': closeSheet(true); backTo(); break;
-    case 'open': closeSheet(true); closeStory(); go('#/g/'+id); if(location.hash==='#/g/'+id) render(false); break;
+    case 'open': {
+      closeSheet(true); closeStory(); go('#/g/'+id);
+      if(location.hash==='#/g/'+id) render(false);
+      const a=ACTIVITIES.find(x=>x.id===id);
+      if(a&&S.joined[id]&&leftOf(a)<=0&&!S.celebrated[id]) setTimeout(function(){ showCelebrate(id); },750);
+      break;
+    }
     case 'chat': closeSheet(true); go('#/chat/'+id); if(location.hash==='#/chat/'+id) render(false); break;
     case 'join': openJoin(id); break;
     case 'agree':
@@ -2012,6 +2684,12 @@ document.addEventListener('click', function(e){
       if(!S.agree){ toast('先勾选同意安全公约'); break; }
       const a=ACTIVITIES.find(x=>x.id===id);
       doJoin(id);
+      if(a&&leftOf(a)<=0){
+        closeSheet(true);
+        setTimeout(function(){ showCelebrate(id); },220);
+        toast('人齐了，群已自动建好');
+        break;
+      }
       if(a) openSheet(`<div class="succmini">
         <div class="big">${ic('check')}</div>
         <h3>位置留好了</h3>
@@ -2071,7 +2749,124 @@ document.addEventListener('click', function(e){
       S.loc={city:'香港',district:'油尖旺',cur:'HK$',group:'港澳台'};
       S.regionCity='香港'; closeSheet(); render(false); toast('已定位到 香港 · 油尖旺');
       break;
-    case 'compose': openCompose(); break;
+    case 'compose': openCompose(v); break;
+    case 'composeStory': openStoryCompose(); break;
+    case 'dynType': syncDynText(); S.dyn.type=v; openCompose(); break;
+    case 'dynTopic': syncDynText(); S.dyn.topic=(S.dyn.topic===v?'':v); openCompose(); break;
+    case 'pickfile': {
+      syncDynText();
+      const dt=S.dyn.type;
+      pickFiles(dt==='video'?'video/*':'image/*', dt==='img', function(urls){
+        if(dt==='img') S.dyn.imgs=S.dyn.imgs.concat(urls).slice(0,9);
+        else if(dt==='video') S.dyn.vid=urls[0];
+        else if(dt==='live') S.dyn.live=urls[0];
+        openCompose();
+      });
+      break;
+    }
+    case 'delthumb':
+      if(v==='v') S.dyn.vid=''; else if(v==='l') S.dyn.live=''; else S.dyn.imgs.splice(parseInt(v),1);
+      openCompose(); break;
+    case 'pubDyn': {
+      const t=(document.getElementById('dynTxt').value||'').trim();
+      const d=S.dyn;
+      if(!t&&!d.imgs.length&&!d.vid&&!d.live){ toast('写点什么，或者配张图再发'); break; }
+      POSTS.unshift({id:'p_'+Date.now(),name:S.me.name,av:S.me.av,c:S.me.c,city:S.loc.city,time:'刚刚',
+        text:t,type:d.type,topic:d.topic,imgs:d.imgs.slice(),vid:d.vid,live:d.live,
+        img:(d.imgs[0]||d.live||'assets/cover-cafe.jpg'),likes:0,reposts:0,aid:'',follow:true});
+      S.dyn={type:'text',text:'',imgs:[],vid:'',live:'',topic:''};
+      closeSheet(true); go('#/feed'); render(false); toast('已发到广场');
+      break;
+    }
+    case 'topic': S.topic=(S.topic===v?null:v); render(false); break;
+    case 'profile': openProfile(el.dataset.name); break;
+    case 'pickbg':
+      pickFiles('image/*',false,function(urls){ S.me.bg=urls[0]; refreshMeSheets(); toast('封面已更新'); });
+      break;
+    case 'pickavatar':
+      pickFiles('image/*',false,function(urls){ S.me.avatarImg=urls[0]; refreshMeSheets(); toast('头像已更新'); });
+      break;
+    case 'pickphoto':
+      pickFiles('image/*',true,function(urls){
+        S.me.photos=(S.me.photos||[]).concat(urls).slice(0,9);
+        refreshMeSheets(); toast('照片已加上');
+      });
+      break;
+    case 'editprofile': openEditProfile(); break;
+    case 'saveprofile': {
+      const n=document.getElementById('epName').value.trim();
+      const b=document.getElementById('epBio').value.trim();
+      const tg=document.getElementById('epTags').value.split(/[,，]/).map(s=>s.trim()).filter(Boolean).slice(0,4);
+      if(!n){ toast('昵称不能空'); break; }
+      S.me.name=n; S.me.bio=b||'还没写简介'; S.me.tags=tg;
+      closeSheet(true); render(true); toast('名片已保存');
+      break;
+    }
+    case 'shareprofile': closeSheet(true); openShare(); break;
+    case 'dmPerson': openDM(el.dataset.name); break;
+    case 'follow': {
+      const n=el.dataset.name;
+      S.follows[n]=true;
+      if(el.classList.contains('followbtn')) el.remove();
+      else { el.textContent='已关注'; el.dataset.act='unfollow'; }
+      render(true); toast('已关注 '+n);
+      break;
+    }
+    case 'unfollow': S.follows[el.dataset.name]=false; render(true); toast('已取消关注'); break;
+    case 'repost': {
+      if(S.reposts[id]){ toast('已经转发过了'); break; }
+      S.reposts[id]=true;
+      const p=POSTS.find(x=>x.id===id);
+      if(p) POSTS.unshift({id:'rp_'+Date.now(),name:S.me.name,av:S.me.av,c:S.me.c,city:S.loc.city,time:'刚刚',
+        text:'转发 @'+p.name+'：'+p.text.slice(0,80),type:'text',topic:'',imgs:[],vid:'',live:'',
+        img:'assets/cover-cafe.jpg',likes:0,reposts:0,aid:p.aid||''});
+      closeSheet(true); render(false); toast('已转发到广场');
+      break;
+    }
+    case 'postmore': openPostMore(id); break;
+    case 'editAct': startEdit(id); break;
+    case 'delAct': openDelAct(id); break;
+    case 'delActYes': {
+      const idx=ACTIVITIES.findIndex(x=>x.id===id);
+      if(idx>=0) ACTIVITIES.splice(idx,1);
+      closeSheet(true); go('#/act'); render(false); toast('已删除这个局');
+      break;
+    }
+    case 'actMore': openActMore(id); break;
+    case 'celebrate': showCelebrate(id); break;
+    case 'celebrateClose': closeCelebrate(); break;
+    case 'celebrateChat': {
+      const a=ACTIVITIES.find(x=>x.id===id);
+      closeCelebrate();
+      let c=CHATS.find(x=>x.aid===id);
+      if(!c&&a){
+        c={id:'cg_'+id,type:'group',aid:id,name:a.title.slice(0,12),members:a.cap,unread:1,time:'刚刚',last:'系统：人齐了，群已自动建好'};
+        CHATS.unshift(c);
+        MSGS[c.id]=[{sys:'🎉 人齐了，群已自动建好'},{n:a.host.n,av:a.host.av,c:a.host.c,t:'人齐了，我先把位置订好，大家准时到。'}];
+      }
+      c=CHATS.find(x=>x.aid===id);
+      if(c){ go('#/chat/'+c.id); if(location.hash==='#/chat/'+c.id) render(false); }
+      break;
+    }
+    case 'chatplus': openChatPlus(id); break;
+    case 'doCheckin': {
+      const who=el.dataset.name||S.me.name;
+      const c=CHATS.find(x=>x.id===id), a=c&&c.aid?ACTIVITIES.find(x=>x.id===c.aid):null;
+      if(!c||!a) break;
+      const ci=ciList(id), total=rosterOf(a).length;
+      if(ci.indexOf(who)<0){
+        ci.push(who); S.checkin[id]=ci;
+        MSGS[id]=MSGS[id]||[];
+        MSGS[id].push({sys:who===S.me.name?'你已到场打卡 · '+ci.length+'/'+total+' 到':'群主帮 '+who+' 打了卡 · '+ci.length+'/'+total+' 到'});
+        S.arrived[id]=true;
+        render(true);
+        toast('打卡成功 '+ci.length+'/'+total);
+        const sh=document.querySelector('.sheet');
+        if(sh&&sh.innerText.indexOf('打卡名单')>=0) openCheckinList(id);
+      } else toast(who+' 已经打过卡了');
+      break;
+    }
+    case 'checkinList': openCheckinList(id); break;
     case 'cmpImg':
       S.cmpImg=v;
       document.querySelectorAll('#cmpImgs button').forEach(b=>b.style.borderColor = b.dataset.v===v?'var(--brand)':'rgba(0,0,0,0)');
@@ -2128,9 +2923,10 @@ document.addEventListener('click', function(e){
       render(false); break;
     case 'pback': S.step=Math.max(1,S.step-1); render(false); break;
     case 'postBack':
-      if(S.step>1){ S.step--; render(false); } else { S.step=1; go('#/act'); if(location.hash==='#/act') render(false); }
+      if(S.step>1){ S.step--; render(false); }
+      else { S.step=1; S.editing=null; go('#/act'); if(location.hash==='#/act') render(false); }
       break;
-    case 'postCancel': S.step=1; go('#/act'); if(location.hash==='#/act') render(false); break;
+    case 'postCancel': S.editing=null; S.step=1; go('#/act'); if(location.hash==='#/act') render(false); break;
     case 'publish': publish(); break;
     case 'send': {
       const inp=document.getElementById('chatIn');
@@ -2189,6 +2985,99 @@ document.addEventListener('keydown', function(e){
   if(e.target.id==='cmtIn'){ e.preventDefault(); const b=document.querySelector('.cmtin .send'); if(b) b.click(); }
 });
 window.addEventListener('hashchange', function(){ render(false); });
+
+/* ========== 左右滑动切换功能页 ========== */
+let pendingSlide=0, swp=null, mouseSw=null, suppressClickUntil=0;
+const SWIPE_TABS=['feed','act','inbox','me'];
+const SWIPE_NAMES={feed:'动态',act:'活动',inbox:'消息',me:'我的'};
+function swipeAllowed(t){
+  const layer=document.getElementById('layer'), story=document.getElementById('storylayer');
+  if(layer&&layer.classList.contains('on')) return false;
+  if(story&&story.classList.contains('on')) return false;
+  if(t&&t.closest&&t.closest('input,textarea,select,.railrow,.timebar,.typebar,.ustrip,.topicbar,.pgallery,.tplrow,.cityrow,.citytabs,.ciprog,.plusgrid,.modes,.topics,.upzone,.psteps,.dmeta,.chatdock')){
+    return false;
+  }
+  return true;
+}
+function swipeHint(txt){
+  const phone=document.getElementById('phone');
+  if(!phone) return;
+  let el=document.getElementById('swHint');
+  if(!el){ el=document.createElement('div'); el.id='swHint'; el.className='swipehint'; phone.appendChild(el); }
+  el.textContent=txt;
+  el.classList.add('on');
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){ el.classList.remove('on'); },1300);
+}
+function swipeTab(dir){
+  const cur=parseHash().name;
+  const i=SWIPE_TABS.indexOf(cur);
+  if(i<0) return;
+  const j=i+dir;
+  if(j<0||j>=SWIPE_TABS.length){
+    pendingSlide=dir; render(true);
+    swipeHint(dir<0?'已经在最左边了':'已经在最右边了');
+    return;
+  }
+  pendingSlide=dir;
+  go('#/'+SWIPE_TABS[j]);
+  if(location.hash==='#/'+SWIPE_TABS[j]) render(false);
+}
+(function bindSwipe(){
+  const view=document.getElementById('view');
+  view.addEventListener('touchstart',function(e){
+    if(e.touches.length!==1||!swipeAllowed(e.target)){ swp=null; return; }
+    const t=e.touches[0];
+    swp={x:t.clientX,y:t.clientY,t:Date.now(),axis:''};
+  },{passive:true});
+  view.addEventListener('touchmove',function(e){
+    if(!swp||e.touches.length!==1) return;
+    const t=e.touches[0], dx=t.clientX-swp.x, dy=t.clientY-swp.y;
+    if(Math.abs(dx)>Math.abs(dy)*1.15&&Math.abs(dx)>24) swp.axis='x';
+    else if(Math.abs(dy)>Math.abs(dx)*1.15) swp.axis='y';
+  },{passive:true});
+  view.addEventListener('touchend',function(e){
+    if(!swp) return;
+    const t=e.changedTouches[0], dx=t.clientX-swp.x, dy=t.clientY-swp.y, dt=Date.now()-swp.t, axis=swp.axis;
+    swp=null;
+    if(dt>700||axis==='y') return;
+    if(Math.abs(dx)>62&&Math.abs(dx)>Math.abs(dy)*1.45){
+      suppressClickUntil=Date.now()+360;
+      swipeTab(dx<0?1:-1);
+    }
+  },{passive:true});
+  view.addEventListener('touchcancel',function(){ swp=null; },{passive:true});
+
+  view.addEventListener('pointerdown',function(e){
+    if(e.pointerType==='touch') return;
+    if(e.button!==0||!swipeAllowed(e.target)){ mouseSw=null; return; }
+    mouseSw={x:e.clientX,y:e.clientY,t:Date.now()};
+  });
+  view.addEventListener('pointermove',function(e){
+    if(!mouseSw) return;
+    if(Math.abs(e.clientX-mouseSw.x)>16) view.style.userSelect='none';
+  });
+  view.addEventListener('pointerup',function(e){
+    if(!mouseSw) return;
+    const dx=e.clientX-mouseSw.x, dy=e.clientY-mouseSw.y, dt=Date.now()-mouseSw.t;
+    mouseSw=null;
+    view.style.userSelect='';
+    if(dt<700&&Math.abs(dx)>88&&Math.abs(dx)>Math.abs(dy)*1.45){
+      suppressClickUntil=Date.now()+360;
+      swipeTab(dx<0?1:-1);
+    }
+  });
+  document.addEventListener('click',function(e){
+    if(Date.now()<suppressClickUntil){ e.stopPropagation(); e.preventDefault(); }
+  },true);
+})();
+document.addEventListener('keydown', function(e){
+  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')) return;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+    const cur=parseHash().name;
+    if(SWIPE_TABS.indexOf(cur)>=0){ e.preventDefault(); swipeTab(e.key==='ArrowLeft'?1:-1); }
+  }
+});
 
 /* ========== 启动 ========== */
 S.comments=JSON.parse(JSON.stringify(CMTS0));
