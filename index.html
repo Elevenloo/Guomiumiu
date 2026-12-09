@@ -739,6 +739,8 @@ a{color:inherit;text-decoration:none}
 .post-link{display:flex;align-items:center;gap:10px;margin-top:10px;padding:9px 10px;border-radius:14px;background:var(--brand-soft);border:1px solid #FFDCCB}
 .post-link .pl{flex:1;min-width:0}
 .post-link b{display:block;font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.post-foot{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);margin-top:8px}
+.post-foot svg{width:12px;height:12px;flex:none}
 .post-link span{font-size:10.5px;color:var(--brand-ink)}
 .post-link>svg{width:14px;height:14px;color:var(--brand-ink);flex:none}
 .post-act{display:flex;align-items:center;gap:4px;margin-top:8px;padding-top:6px;border-top:1px dashed var(--line2)}
@@ -887,7 +889,7 @@ a{color:inherit;text-decoration:none}
 </style>
 </head>
 <body>
-<div class="cred"><b>Hi Go</b>线下组局 · 交互原型 v1.1</div>
+<div class="cred"><b>Hi Go</b>线下组局 · 交互原型 v1.1.1</div>
 <div class="wallghost" aria-hidden="true">HI GO</div>
 <div class="stage">
   <div class="phone" id="phone">
@@ -943,7 +945,7 @@ const ICONS = {
   camera:'<path d="M4.4 8.6h3l1.6-2.6h6l1.6 2.6h3v9.8H4.4Z"/><circle cx="12" cy="13" r="3.1"/>',
   medal:'<circle cx="12" cy="14.4" r="4.4"/><path d="m8.6 4 2 5.4M15.4 4l-2 5.4"/><path d="m10.4 14.4 1.2 1.2 2.2-2.4"/>'
 };
-function ic(n,cls){ return '<svg class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>'; }
+function ic(n,cls){ return '<svg width="18" height="18" class="'+(cls||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+(ICONS[n]||'')+'</svg>'; }
 
 /* ========== 地区 ========== */
 const REGIONS = [
@@ -1431,7 +1433,7 @@ function vFeed(){
         <button class="pact more" data-act="postmore" data-id="${p.id}">${ic('more')}</button>
       </div>
       ${cm.length?`<div class="cmtprev">${cm.map(c=>`<div><b>${c[1]}：</b>${c[3]}</div>`).join('')}</div>`:''}
-      ${la?`<div style="font-size:10px;color:var(--muted);margin-top:8px">${ic('users')} ${la.joined}/${la.cap} 人已上车</div>`:''}
+      ${la?`<div class="post-foot">${ic('users')} ${la.joined}/${la.cap} 人已上车</div>`:''}
     </article>`;
   }).join('');
   const tabCount={square:POSTS.length,city:POSTS.filter(p=>p.city===loc.city).length,follow:POSTS.filter(p=>p.follow||follows[p.name]).length,hot:POSTS.length};
